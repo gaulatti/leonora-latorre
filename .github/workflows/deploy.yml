@@ -13,6 +13,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Publish master only: a manual run on any other branch would ship unmerged code.
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     env:
       LEONORA_ARCHIVE_DISTRIBUTION_ID: ${{ vars.LEONORA_ARCHIVE_DISTRIBUTION_ID }}
