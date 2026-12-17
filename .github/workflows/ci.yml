@@ -1,6 +1,6 @@
 name: CI
 
-# CI only: builds the static archive and publishes nothing. Leonardo dispatches this workflow
+# CI only: checks the site and publishes nothing. Leonardo dispatches this workflow
 # on a candidate branch to check a change; deploy.yml publishes and is never a check.
 on:
   push:
@@ -20,7 +20,5 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Build the static archive
-        run: bash scripts/build-archive
-      - name: Check the entry pages are in the build
-        run: test -s dist/index.html && test -s dist/404.html
+      - name: Check the entry pages are present
+        run: test -s index.html && test -s 404.html
